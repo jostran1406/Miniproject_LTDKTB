@@ -1,0 +1,25 @@
+[PASS] Open device
+[PASS] Empty buffer: writable, not readable
+[PASS] Write data for poll
+[PASS] Partial buffer: readable and writable
+[PASS] Drain partial buffer
+[PASS] Fill buffer for poll
+[PASS] Full buffer: readable, not writable
+[PASS] Drain full buffer
+[PASS] Get memory page size
+[PASS] Allocate two memory pages
+[PASS] Protect second memory page
+[PASS] Prepare original FIFO data
+[PASS] Faulting write returns EFAULT
+[PASS] Faulting read returns EFAULT
+[PASS] EFAULT preserves original FIFO data
+[PASS] EFAULT does not change buffered byte count
+[PASS] Open blocking device
+[PASS] Install signal handler without SA_RESTART
+[PASS] Signal interrupts blocking read
+[PASS] Fill buffer for signal test
+[PASS] Signal interrupts blocking write
+[PASS] Interrupted write preserves byte count
+
+ALL ADVANCED TESTS PASSED
+Exit code: 0

@@ -1,0 +1,7 @@
+make -C /lib/modules/7.0.0-56-generic/build M=/home/ubuntu/sbpipe clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-56-generic'
+make[2]: Entering directory '/home/ubuntu/sbpipe'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/ubuntu/sbpipe'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-56-generic'
+Exit code: 0

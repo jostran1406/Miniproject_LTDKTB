@@ -1,0 +1,8 @@
+===== MODULE IN USE =====
+sbpipe                 16384  2
+===== ATTEMPT TO REMOVE MODULE =====
+rmmod: ERROR: Module sbpipe is in use
+[PASS] Module removal refused
+===== VERIFY MODULE STILL LOADED =====
+sbpipe                 16384  2
+[PASS] Device closed successfully

@@ -1,0 +1,25 @@
+===== SBPIPE CONCURRENT STRESS TEST =====
+Writers: 4 | Readers: 4
+Duration target: 61 seconds
+Record size: 64 bytes
+
+Writer 0: 32330560 records
+Writer 1: 32535247 records
+Writer 2: 33612811 records
+Writer 3: 32274398 records
+Reader 0: 32707273 records
+Reader 1: 33311708 records
+Reader 2: 32474020 records
+Reader 3: 32260015 records
+
+Elapsed: 61.00 seconds
+Sent records: 130753016
+Received records: 130753016
+Missing records: 0
+Duplicate records: 0
+Corrupted records: 0
+I/O errors: 0
+Throughput: 130.83 MiB/s
+
+STRESS TEST: PASS
+Exit code: 0

@@ -1,0 +1,4 @@
+rmmod: ERROR: Module sbpipe is in use
+sbpipe 16384 2 - Live 0xffffffffc090e000 (OE)
+Module removal correctly refused
+Exit code: 0

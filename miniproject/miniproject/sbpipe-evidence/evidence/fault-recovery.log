@@ -1,0 +1,21 @@
+[PASS] Open reader and writer
+[PASS] Start reader thread
+[PASS] Reader blocks on empty buffer
+[PASS] Writer provides data
+[PASS] Reader wakes and receives correct data
+[PASS] Fill buffer
+[PASS] Open blocking writer
+[PASS] Start writer thread
+[PASS] Writer blocks on full buffer
+[PASS] Release 16 bytes
+[PASS] Atomic writer still waits for 32 bytes
+[PASS] Release another 16 bytes
+[PASS] Writer wakes and writes all 32 bytes
+[PASS] Drain buffer
+[PASS] Data integrity after writer wakeup
+[PASS] Start EOF reader
+[PASS] Reader waits while writer exists
+[PASS] Reader wakes with EOF after last writer closes
+
+ALL BLOCKING TESTS PASSED
+Recovery test exit code: 0

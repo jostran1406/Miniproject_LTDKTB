@@ -1,0 +1,12 @@
+[PASS] Open both devices
+[PASS] Write 6 bytes
+[PASS] Read first 3 bytes
+[PASS] Append 3 bytes
+[PASS] FIFO ordering and partial read
+[PASS] Write to sbpipe0
+[PASS] Write to sbpipe1
+[PASS] Independent buffer: sbpipe1
+[PASS] Independent buffer: sbpipe0
+
+ALL BASIC TESTS PASSED
+Exit code: 0

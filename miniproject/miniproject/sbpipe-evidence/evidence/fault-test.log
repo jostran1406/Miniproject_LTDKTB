@@ -1,0 +1,4 @@
+[PASS] Open reader and writer
+[PASS] Start reader thread
+[PASS] Reader blocks on empty buffer
+Fault test exit code: 124

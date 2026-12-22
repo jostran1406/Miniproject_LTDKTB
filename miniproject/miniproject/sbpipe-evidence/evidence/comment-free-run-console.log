@@ -1,0 +1,260 @@
+===== SBPIPE AUTOMATED TEST SUITE =====
+Kernel: 7.0.0-56-generic
+Log directory: evidence/final-run-20261222T074653Z
+
+===== clean =====
+make -C /lib/modules/7.0.0-56-generic/build M=/home/ubuntu/sbpipe clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-56-generic'
+make[2]: Entering directory '/home/ubuntu/sbpipe'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/ubuntu/sbpipe'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-56-generic'
+Exit code: 0
+RESULT: clean PASS (exit=0)
+
+===== build =====
+make -C /lib/modules/7.0.0-56-generic/build M=/home/ubuntu/sbpipe modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-56-generic'
+make[2]: Entering directory '/home/ubuntu/sbpipe'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/ubuntu/sbpipe'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-56-generic'
+Exit code: 0
+RESULT: build PASS (exit=0)
+RESULT: Warning/error check PASS
+RESULT: Userspace compilation PASS
+
+===== module_load =====
+Exit code: 0
+RESULT: module_load PASS (exit=0)
+RESULT: Device nodes and default capacity PASS
+
+===== basic =====
+[PASS] Open both devices
+[PASS] Write 6 bytes
+[PASS] Read first 3 bytes
+[PASS] Append 3 bytes
+[PASS] FIFO ordering and partial read
+[PASS] Write to sbpipe0
+[PASS] Write to sbpipe1
+[PASS] Independent buffer: sbpipe1
+[PASS] Independent buffer: sbpipe0
+
+ALL BASIC TESTS PASSED
+Exit code: 0
+RESULT: basic PASS (exit=0)
+
+===== edge =====
+[PASS] Open nonblocking device
+[PASS] Empty buffer returns EAGAIN
+[PASS] lseek returns ESPIPE
+[PASS] Fill entire ring buffer
+[PASS] Full buffer returns EAGAIN
+[PASS] Read 16 bytes from full buffer
+[PASS] Atomic write rejects insufficient space
+[PASS] Large write returns available space
+[PASS] Read full buffer after wrap-around
+[PASS] Wrap-around preserves FIFO data
+[PASS] Buffer empty after consumption
+[PASS] Open read-only device
+[PASS] Empty buffer without writer returns EOF
+
+ALL EDGE TESTS PASSED
+Exit code: 0
+RESULT: edge PASS (exit=0)
+
+===== blocking =====
+[PASS] Open reader and writer
+[PASS] Start reader thread
+[PASS] Reader blocks on empty buffer
+[PASS] Writer provides data
+[PASS] Reader wakes and receives correct data
+[PASS] Fill buffer
+[PASS] Open blocking writer
+[PASS] Start writer thread
+[PASS] Writer blocks on full buffer
+[PASS] Release 16 bytes
+[PASS] Atomic writer still waits for 32 bytes
+[PASS] Release another 16 bytes
+[PASS] Writer wakes and writes all 32 bytes
+[PASS] Drain buffer
+[PASS] Data integrity after writer wakeup
+[PASS] Start EOF reader
+[PASS] Reader waits while writer exists
+[PASS] Reader wakes with EOF after last writer closes
+
+ALL BLOCKING TESTS PASSED
+Exit code: 0
+RESULT: blocking PASS (exit=0)
+
+===== advanced =====
+[PASS] Open device
+[PASS] Empty buffer: writable, not readable
+[PASS] Write data for poll
+[PASS] Partial buffer: readable and writable
+[PASS] Drain partial buffer
+[PASS] Fill buffer for poll
+[PASS] Full buffer: readable, not writable
+[PASS] Drain full buffer
+[PASS] Get memory page size
+[PASS] Allocate two memory pages
+[PASS] Protect second memory page
+[PASS] Prepare original FIFO data
+[PASS] Faulting write returns EFAULT
+[PASS] Faulting read returns EFAULT
+[PASS] EFAULT preserves original FIFO data
+[PASS] EFAULT does not change buffered byte count
+[PASS] Open blocking device
+[PASS] Install signal handler without SA_RESTART
+[PASS] Signal interrupts blocking read
+[PASS] Fill buffer for signal test
+[PASS] Signal interrupts blocking write
+[PASS] Interrupted write preserves byte count
+
+ALL ADVANCED TESTS PASSED
+Exit code: 0
+RESULT: advanced PASS (exit=0)
+
+===== stress =====
+===== SBPIPE CONCURRENT STRESS TEST =====
+Writers: 4 | Readers: 4
+Duration target: 61 seconds
+Record size: 64 bytes
+
+Writer 0: 32330560 records
+Writer 1: 32535247 records
+Writer 2: 33612811 records
+Writer 3: 32274398 records
+Reader 0: 32707273 records
+Reader 1: 33311708 records
+Reader 2: 32474020 records
+Reader 3: 32260015 records
+
+Elapsed: 61.00 seconds
+Sent records: 130753016
+Received records: 130753016
+Missing records: 0
+Duplicate records: 0
+Corrupted records: 0
+I/O errors: 0
+Throughput: 130.83 MiB/s
+
+STRESS TEST: PASS
+Exit code: 0
+RESULT: stress PASS (exit=0)
+
+===== module_reference =====
+rmmod: ERROR: Module sbpipe is in use
+sbpipe 16384 2 - Live 0xffffffffc090e000 (OE)
+Module removal correctly refused
+Exit code: 0
+RESULT: module_reference PASS (exit=0)
+
+===== custom_capacity_load =====
+Exit code: 0
+RESULT: custom_capacity_load PASS (exit=0)
+
+===== custom_capacity =====
+[PASS] Open nonblocking device
+[PASS] Empty buffer returns EAGAIN
+[PASS] lseek returns ESPIPE
+[PASS] Fill entire ring buffer
+[PASS] Full buffer returns EAGAIN
+[PASS] Read 16 bytes from full buffer
+[PASS] Atomic write rejects insufficient space
+[PASS] Large write returns available space
+[PASS] Read full buffer after wrap-around
+[PASS] Wrap-around preserves FIFO data
+[PASS] Buffer empty after consumption
+[PASS] Open read-only device
+[PASS] Empty buffer without writer returns EOF
+
+ALL EDGE TESTS PASSED
+Exit code: 0
+RESULT: custom_capacity PASS (exit=0)
+
+===== fault_clean =====
+make: Entering directory '/home/ubuntu/sbpipe/fault_injection'
+make -C /lib/modules/7.0.0-56-generic/build M=/home/ubuntu/sbpipe/fault_injection clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-56-generic'
+make[2]: Entering directory '/home/ubuntu/sbpipe/fault_injection'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/ubuntu/sbpipe/fault_injection'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-56-generic'
+make: Leaving directory '/home/ubuntu/sbpipe/fault_injection'
+Exit code: 0
+RESULT: fault_clean PASS (exit=0)
+
+===== fault_build =====
+make: Entering directory '/home/ubuntu/sbpipe/fault_injection'
+make -C /lib/modules/7.0.0-56-generic/build M=/home/ubuntu/sbpipe/fault_injection modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-56-generic'
+make[2]: Entering directory '/home/ubuntu/sbpipe/fault_injection'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/ubuntu/sbpipe/fault_injection'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-56-generic'
+make: Leaving directory '/home/ubuntu/sbpipe/fault_injection'
+Exit code: 0
+RESULT: fault_build PASS (exit=0)
+RESULT: Warning/error check PASS
+
+===== fault_load =====
+Exit code: 0
+RESULT: fault_load PASS (exit=0)
+
+===== fault_detection =====
+[PASS] Open reader and writer
+[PASS] Start reader thread
+[PASS] Reader blocks on empty buffer
+Exit code: 124
+RESULT: fault_detection PASS (exit=124)
+
+===== recovery_load =====
+Exit code: 0
+RESULT: recovery_load PASS (exit=0)
+
+===== recovery =====
+[PASS] Open reader and writer
+[PASS] Start reader thread
+[PASS] Reader blocks on empty buffer
+[PASS] Writer provides data
+[PASS] Reader wakes and receives correct data
+[PASS] Fill buffer
+[PASS] Open blocking writer
+[PASS] Start writer thread
+[PASS] Writer blocks on full buffer
+[PASS] Release 16 bytes
+[PASS] Atomic writer still waits for 32 bytes
+[PASS] Release another 16 bytes
+[PASS] Writer wakes and writes all 32 bytes
+[PASS] Drain buffer
+[PASS] Data integrity after writer wakeup
+[PASS] Start EOF reader
+[PASS] Reader waits while writer exists
+[PASS] Reader wakes with EOF after last writer closes
+
+ALL BLOCKING TESTS PASSED
+Exit code: 0
+RESULT: recovery PASS (exit=0)
+
+===== module_unload =====
+Exit code: 0
+RESULT: module_unload PASS (exit=0)
+RESULT: Device cleanup PASS
+RESULT: Kernel log PASS
+
+===== ALL TESTS COMPLETED =====
+OVERALL RESULT: PASS
+Logs: evidence/final-run-20261222T074653Z

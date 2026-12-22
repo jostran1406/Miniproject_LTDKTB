@@ -1,0 +1,22 @@
+--- evidence/final-run-20261222T074653Z/dmesg-before.log	2026-12-22 07:46:55.090439668 +0000
++++ evidence/final-run-20261222T074653Z/dmesg-after.log	2026-12-22 07:48:06.189289665 +0000
+@@ -884,3 +884,19 @@
+ [ 5438.657532] sbpipe1: major=239 minor=1 capacity=4096
+ [ 5438.657538] sbpipe: module loaded
+ [ 5439.496580] sbpipe: module unloaded
++[ 5647.908226] sbpipe0: major=239 minor=0 capacity=4096
++[ 5647.908246] sbpipe1: major=239 minor=1 capacity=4096
++[ 5647.908246] sbpipe: module loaded
++[ 5711.886870] sbpipe: module unloaded
++[ 5711.907180] sbpipe0: major=239 minor=0 capacity=128
++[ 5711.907210] sbpipe1: major=239 minor=1 capacity=128
++[ 5711.907211] sbpipe: module loaded
++[ 5711.920837] sbpipe: module unloaded
++[ 5713.067627] sbpipe0: major=239 minor=0 capacity=4096
++[ 5713.067645] sbpipe1: major=239 minor=1 capacity=4096
++[ 5713.067645] sbpipe: module loaded
++[ 5718.091322] sbpipe: module unloaded
++[ 5718.127544] sbpipe0: major=239 minor=0 capacity=4096
++[ 5718.128080] sbpipe1: major=239 minor=1 capacity=4096
++[ 5718.128084] sbpipe: module loaded
++[ 5718.958680] sbpipe: module unloaded

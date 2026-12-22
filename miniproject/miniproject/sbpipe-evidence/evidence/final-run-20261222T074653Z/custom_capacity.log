@@ -1,0 +1,16 @@
+[PASS] Open nonblocking device
+[PASS] Empty buffer returns EAGAIN
+[PASS] lseek returns ESPIPE
+[PASS] Fill entire ring buffer
+[PASS] Full buffer returns EAGAIN
+[PASS] Read 16 bytes from full buffer
+[PASS] Atomic write rejects insufficient space
+[PASS] Large write returns available space
+[PASS] Read full buffer after wrap-around
+[PASS] Wrap-around preserves FIFO data
+[PASS] Buffer empty after consumption
+[PASS] Open read-only device
+[PASS] Empty buffer without writer returns EOF
+
+ALL EDGE TESTS PASSED
+Exit code: 0
